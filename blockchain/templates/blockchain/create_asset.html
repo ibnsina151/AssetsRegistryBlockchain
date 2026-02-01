@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Asset</title>
+</head>
+<body>
+    <h1>Create Asset</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Asset Type:</label>
+        <select name="asset_type">
+            <option value="land">Land</option>
+            <option value="house">House</option>
+            <option value="car">Car</option>
+            <option value="truck">Truck</option>
+            <option value="motorcycle">Motorcycle</option>
+            <option value="boat">Boat</option>
+            <option value="aircraft">Aircraft</option>
+        </select><br>
+        <label>Description:</label>
+        <textarea name="description"></textarea><br>
+        <label>Identifier:</label>
+        <input type="text" name="identifier"><br>
+        <button type="submit">Create</button>
+    </form>
+</body>
+</html>

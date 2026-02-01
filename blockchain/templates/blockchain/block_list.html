@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blockchain Blocks</title>
+</head>
+<body>
+    <h1>Blocks</h1>
+    <a href="{% url 'asset_list' %}">Back to Assets</a>
+    {% if user.is_authenticated and user.authority %}
+        <a href="{% url 'propose_block' %}">Propose New Block</a>
+    {% endif %}
+    <ul>
+        {% for block in blocks %}
+            <li>
+                Block {{ block.index }} - Hash: {{ block.hash }} - Transactions: {{ block.transactions.count }}
+                {% if block.is_confirmed %}
+                    <strong>(Confirmed)</strong>
+                {% else %}
+                    (Proposed) - Signatures: {{ block.signatures.count }}
+                    {% if user.is_authenticated and user.authority and not block.user_has_signed %}
+                        <a href="{% url 'sign_block' block.id %}">Sign Block</a>
+                    {% endif %}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transfer Asset</title>
+</head>
+<body>
+    <h1>Transfer {{ asset }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>New Owner:</label>
+        <select name="new_owner">
+            {% for user in users %}
+                <option value="{{ user.id }}">{{ user.username }}</option>
+            {% endfor %}
+        </select><br>
+        <button type="submit">Transfer</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Assets</title>
+</head>
+<body>
+    <h1>My Assets</h1>
+    <a href="{% url 'create_asset' %}">Create New Asset</a>
+    <a href="{% url 'create_transaction' %}">Create Transaction</a>
+    <a href="{% url 'block_list' %}">View Blocks</a>
+    {% if user.is_authenticated and user.authority %}
+        <a href="{% url 'propose_block' %}">Propose Block</a>
+    {% endif %}
+    <ul>
+        {% for asset in assets %}
+            <li>{{ asset }} - <a href="{% url 'transfer_asset' asset.id %}">Transfer</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

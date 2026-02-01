@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Propose New Block</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Propose New Block</h1>
+    <p>This will create a new block with all pending transactions.</p>
+
+    <button id="propose-btn">Propose Block</button>
+
+    <div id="result"></div>
+
+    <script>
+        $('#propose-btn').click(function() {
+            $.ajax({
+                url: '/api/blocks/propose/',
+                type: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                success: function(data) {
+                    $('#result').html('<p>Block proposed successfully! ID: ' + data.id + '</p>');
+                },
+                error: function(xhr) {
+                    $('#result').html('<p>Error: ' + xhr.responseJSON.detail + '</p>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
